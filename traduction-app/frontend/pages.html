@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Exercice de Traduction</title>
+    <link href="pages.css" , rel="stylesheet" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>Traduction</h1>
+        <p>Traduisez les phrases dans la langue souhaitee</p>
+      </header>
+      <main>
+        <!-- exo de traduction -->
+        <!-- sentences -->
+        <div id="translation-page" class="page active">
+          <div class="exercice-card">
+            <div class="phrase-source">
+              <h3>phrases a traduire :</h3>
+              <div class="sentence" id="current_Sentence" > Chargement ...</div>
+              <div id="no-sentences" class="hidden">
+                <div class="message" > </div>
+              </div>
+              <!-- traduction -->
+              <div class="translation-section">
+                <div class="language-selector">
+                  <label for="target-language"> Traduire en : </label>
+                  <select id="target-language">
+                    <option value="">Choississez votre langue</option>
+                    <!-- <option value="du"></option> -->
+                    <!-- <option value="ew">ewondo</option> -->
+                  </select>
+                </div>
+
+                <div class="translation-input"></div>
+                <label for="user-translation">Saisir votre Traduction</label>
+                <textarea
+                  id="user-translation"
+                  placeholder="Ecrivez la reponse"
+                  rows="3"
+                >
+                </textarea>
+
+                <label for="user-translation">Enregistrer votre speech</label>
+                <!-- speak  , enregistrement -->
+                <div class="voice-controls">
+                  <button id="start-recording" class="voice-btn">
+                    🎤 Commencer l'enregistrement
+                  </button>
+                  <button id="stop-recording" class="voice-btn">
+                    ⏹️ Arrêter l'enregistrement
+                  </button>
+                  <span id="recording-status" class="status"> </span><br />
+                  
+                  <!-- Visualisation de l'audio -->
+                   <div id="audio-visualization" class="audio-visualization hidden">
+                    <canvas id="audio-waveform" width="300" height="80"></canvas>
+                  </div><br>
+
+                  <!-- AFFICHAGE DU TEMPS (ajoutez ceci) -->
+                    <span id="audio-time" class="audio-time">0:00 / 0:00</span>
+                  </div>
+
+                  <!--  enregistrement de l'audio et reecoute  -->
+                  <div class="audio-controls">
+                    <br />
+                    <button id="play-btn" class="control-btn"> ▶️ Lecture</button>
+                    <button id="pause-btn" class="control-btn">⏸️ Pause</button>
+                    <button id="replay-btn" class="control-btn">🔁 Réécouter</button>
+                    <button id="delete-btn" class="control-btn">🗑️ supprimer</button>
+
+                  
+                    
+                </div>
+              </div ><br><br>
+              <!-- button soumission1  -->
+               <div class="submit-btn-0">
+                  <button id="submit-translation" class="submit-btn-1">
+                validation de la traduction
+              </button>
+               </div>
+              
+            </div>
+          </div>
+              <br />
+              <div class="proposition">
+                <label class="propo"
+                  >Proposez des phrases avec des speechs</label
+                ><br>
+                <div class="propo-input">
+                    <label class="propo-lang"> Entrez votre langue <input /></label>
+                    <label class="propo-lang"> Entrez votre sentence <input /></label>
+                    <label class="propo-traduction">
+                        Entrez votre traduction 
+                       <input/>
+                    </label>
+                </div><br>
+                <label class="propo-speech">
+                  Entrez votre speech
+                  <button><img  height="20" width="20" src="micro.png" /></button>
+                </label>
+              </div>
+
+              <!-- button soumission 2-->
+              <button id="submit-translation" class="submit-btn">
+                validation de l'exercice
+              </button>
+            </div>
+          </div>
+
+          
+
+        <!-- page de resultat -->
+        <div id="results-page" class="page">
+          <div class="results-card">
+            <h2>Résultats</h2>
+            <div id="results-content">
+              <p>Vos traductions apparaîtront ici</p>
+            </div>
+            <button id="back-to-exercise" class="nav-btn">
+              ← Nouvel exercice
+            </button>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <script src="pages.js"></script>
+  </body>
+</html>

@@ -1,0 +1,26 @@
+
+# Liste les services à démarrer
+services:   
+  # conteneur basé sur l'image officielle de MongoDB
+  mongodb:  
+    image: mongo:6
+    # environment:
+    #   - MONGO_INITDB_ROOT_USERNAME: mongoadmin
+    #   - MONGO_INITDB_ROOT_PASSWORD: mongoadmin
+    container_name: mongo-container
+    ports:
+      - "27018:27017"
+    # permet de sauvegarder les données même si le conteneur est supprimé
+    # volumes:   
+    #   - ./db-data:/data/db
+
+  # Service Flask (backend API)
+  backend:     
+    build: ./backend
+    container_name: flask-api
+    ports: 
+      - "5000:5000"  # Flask écoute sur ce port 
+    depends_on:  # garantit le démarrage de Mongo avant le backend
+      - mongodb
+    volumes:
+      - ./backend:/app  # synchronise le code avec le conteneur 

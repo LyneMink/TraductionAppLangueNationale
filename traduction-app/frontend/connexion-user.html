@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Connexion User</title>
+    <link href="connexion-user.css" rel="stylesheet" />
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <h1>Connexion de l'utilisateur</h1>
+        <p>Entrer vos informations</p>
+      </header>
+
+      <!-- new_user = {
+        "username": username,
+        "email": email,
+        "role": role,
+        "language": language -->
+      <main class="container">
+        <form id="user-form" class="form">
+          <label>
+            entrer votre nom :
+            <input id="user-name" type="text" name="nom" required /> </label
+          ><br /><br />
+          <label>
+            entrer votre email :
+            <input id="user-email" type="email" name="email" required /> </label
+          ><br /><br />
+
+          <label>
+            entrer votre langue :
+            <input
+              id="user-langue"
+              type="text"
+              name="langue"
+              required
+            /> </label
+          ><br /><br />
+
+          <label>
+            entrer votre role:
+            <input id="user-role" type="text" name="role" required /> </label
+          ><br /><br />
+          <button
+            type="button"
+            style="
+              padding: 8px 10px;
+              background: #71abe9;
+              text-decoration: none;
+              border-radius: 5px;
+            "
+            id="btn-form"
+          >
+            soumettre vos informations
+          </button>
+        </form>
+      </main>
+    </div>
+  </body>
+  <script src="pages.js"></script>
+</html>
